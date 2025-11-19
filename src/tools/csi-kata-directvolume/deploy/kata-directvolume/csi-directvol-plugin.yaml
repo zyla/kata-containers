@@ -102,7 +102,7 @@ spec:
             - name: CSI_ENDPOINT
               value: unix:///csi/csi.sock
             - name: STORAGE_POOL
-              value: /tmp/kata-directvol-storages
+              value: /var/lib/kata-directvolume/storages
             - name: STATE_DIR
               value: /csi-persist-data
             - name: KUBE_NODE_NAME
@@ -142,7 +142,7 @@ spec:
             - mountPath: /dev
               name: dev-dir
             # backend block file stored at storage-pool 
-            - mountPath: /tmp/kata-directvol-storages
+            - mountPath: /var/lib/kata-directvolume/storages
               name: storage-pool
             # direct volume mountInfo.json stored at shared-directvols
             - mountPath: /run/kata-containers/shared/direct-volumes
@@ -194,7 +194,7 @@ spec:
           name: dev-dir
         # kata-containers backend rawblock stored there. 
         - hostPath:
-            path: /tmp/kata-directvol-storages
+            path: /var/lib/kata-directvolume/storages
             type: DirectoryOrCreate
           name: storage-pool
         # kata-containers direct volumes stored there.
